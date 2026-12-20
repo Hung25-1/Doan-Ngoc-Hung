@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xổ số miền Bắc</title>
+<meta name="description" content="Kết quả xổ số miền Bắc theo ngày, dò số, lô tô, lô gan. Tự cập nhật hằng ngày.">
+<meta name="theme-color" content="#b80d29">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Xổ số">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+:root{color-scheme:light dark;
+--bg:#fbf3ee;--card:#ffffff;--ink:#1d1412;--mut:#76625c;--line:#efdcd5;--red:#c8102e;
+--band:#b80d29;--gold:#ffd23f;--hit:#ffe9a3;--soft:#fff1f2}
+@media (prefers-color-scheme:dark){:root{--bg:#140c0b;--card:#221715;--ink:#f6ebe7;--mut:#b9a29b;--line:#3a2a27;--red:#ff5a6e;--hit:#5a4300;--soft:#2e1a1b}}
+.tabbar{--tb-accent:var(--red);--tb-soft:var(--soft)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{background:var(--band);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 64px}
+header h1{margin:0;font-size:15px;font-weight:600;opacity:.9}
+#day{margin:4px 0 14px;font-size:clamp(30px,8vw,44px);line-height:1.05;font-weight:800}
+.nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px auto;gap:8px}
+.nav button,.nav input{height:44px;border-radius:10px;border:0;font:inherit;font-size:16px}
+.nav button{background:rgba(255,255,255,.16);color:#fff;font-weight:800;cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav #latest{padding:0 14px;background:var(--gold);color:#3b0a12}
+.nav input{padding:0 10px;background:#fff;color:#1d1412;width:100%;-webkit-appearance:none;appearance:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{margin-top:-48px}
+.card{background:var(--card);border-radius:16px;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(120,10,30,.10);margin-bottom:16px;overflow:hidden}
+.board .row{display:grid;grid-template-columns:62px minmax(0,1fr);border-top:1px solid var(--line)}
+.board .row:first-child{border-top:0}
+.lab{padding:10px 8px;font-size:13px;font-weight:600;color:var(--mut);display:flex;align-items:center;justify-content:center;text-align:center;border-right:1px solid var(--line);line-height:1.2}
+.nums{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr))}
+.n{padding:9px 2px;text-align:center;font-size:clamp(19px,5.4vw,24px);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.n.hit{background:var(--hit);border-radius:8px}
+.n b{color:var(--red)}
+.db{background:var(--soft)}
+.db .lab{color:var(--red)}
+.db .n{font-size:clamp(34px,10vw,46px);font-weight:800;color:var(--red);padding:10px 2px}
+.g7 .n{color:var(--red);font-weight:800}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;border-top:1px solid var(--line)}
+.seg{display:flex;background:var(--bg);border-radius:10px;padding:3px}
+.seg button{min-height:40px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff;font-weight:600}
+.tools label{display:flex;align-items:center;gap:8px;flex:1 1 180px;font-size:14px;color:var(--mut)}
+.tools input{flex:1;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+#hitmsg{flex-basis:100%;margin:0;font-size:14px;color:var(--mut)}
+#hitmsg strong{color:var(--red)}
+.empty{padding:28px 16px;text-align:center;color:var(--mut)}
+h2{font-size:19px;margin:0;padding:14px 16px 6px}
+.sub{margin:0;padding:0 16px 10px;font-size:13px;color:var(--mut)}
+.loto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.loto>div+div{border-left:1px solid var(--line)}
+.lr{display:grid;grid-template-columns:42px minmax(0,1fr);border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.lr:last-child{border-bottom:0}
+.lr span:first-child{background:var(--bg);text-align:center;font-weight:800;color:var(--red);padding:6px 0}
+.lr span:last-child{padding:6px 8px;font-size:15px;word-spacing:3px}
+.lr i{font-style:normal;color:var(--red);font-weight:800}
+.lh{display:grid;grid-template-columns:42px minmax(0,1fr);font-size:12px;color:var(--mut);border-bottom:1px solid var(--line)}
+.lh span{padding:5px 8px}.lh span:first-child{text-align:center}
+.stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
+.stats>div{padding:4px 0 10px}.stats>div+div{border-left:1px solid var(--line)}
+.stats h3{font-size:15px;margin:8px 12px 6px}
+.bar{display:grid;grid-template-columns:30px minmax(0,1fr) 40px;gap:8px;align-items:center;padding:3px 12px;font-size:14px;font-variant-numeric:tabular-nums}
+.bar b{font-size:16px}
+.bar div{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--red);border-radius:5px}
+.bar span{text-align:right;color:var(--mut)}
+ol.hist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.hist button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:10px;align-items:center;min-height:52px;padding:6px 16px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.hist button[aria-current=true]{background:var(--soft)}
+.hist small{display:block;color:var(--mut);font-size:13px}
+.hist .s{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.hist .s b{color:var(--red)}
+.hist .t{justify-self:end;background:var(--red);color:#fff;border-radius:8px;padding:2px 8px;font-weight:800;font-variant-numeric:tabular-nums}
+#more{display:block;width:100%;min-height:48px;border:0;background:none;color:var(--red);font:inherit;font-weight:600;cursor:pointer}
+footer{padding:4px 0 24px;font-size:13px;color:var(--mut)}
+footer a{color:var(--red)}
+@media(max-width:460px){.stats{grid-template-columns:minmax(0,1fr)}.stats>div+div{border-left:0;border-top:1px solid var(--line)}
+.loto{grid-template-columns:minmax(0,1fr)}.loto>div+div{border-left:0;border-top:1px solid var(--line)}
+.n{font-size:clamp(18px,5.6vw,22px)}}
+@media(prefers-reduced-motion:no-preference){.n.hit{transition:background .2s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Kết quả xổ số miền Bắc · quay lúc 18:15</h1>
+    <p id="day">Đang tải kết quả…</p>
+    <div class="nav">
+      <button id="prev" aria-label="Kỳ trước">‹</button>
+      <input id="date" type="date" aria-label="Chọn ngày">
+      <button id="next" aria-label="Kỳ sau">›</button>
+      <button id="latest">Mới nhất</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <div id="board" class="board"><p class="empty">Đang tải dữ liệu…</p></div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Kiểu hiển thị">
+        <button data-v="0" aria-pressed="true">Đầy đủ</button>
+        <button data-v="2" aria-pressed="false">2 số</button>
+        <button data-v="3" aria-pressed="false">3 số</button>
+      </div>
+      <label>Dò số <input id="q" inputmode="numeric" maxlength="5" placeholder="vd. 39 hoặc 17203" autocomplete="off"></label>
+      <p id="hitmsg"></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Lô tô</h2>
+    <p class="sub">2 số cuối của 27 giải; số đỏ là lô của giải Đặc biệt.</p>
+    <div class="loto">
+      <div><div class="lh"><span>Đầu</span><span>Lô tô</span></div><div id="dau"></div></div>
+      <div><div class="lh"><span>Đuôi</span><span>Lô tô</span></div><div id="duoi"></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Thống kê</h2>
+    <p class="sub" id="stsub"></p>
+    <div class="stats">
+      <div><h3>Lô gan (số kỳ chưa về)</h3><div id="gan"></div></div>
+      <div><h3>Hay về trong 30 kỳ</h3><div id="hot"></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Các kỳ gần đây</h2>
+    <p class="sub">Chạm vào một kỳ để xem chi tiết.</p>
+    <ol id="hist" class="hist"></ol>
+    <button id="more">Xem thêm</button>
+  </section>
+
+  <footer><p id="upd" class="net"></p><p id="net" class="net"></p>Nguồn: bộ dữ liệu công khai <a href="https://github.com/khiemdoan/vietnam-lottery-xsmb-analysis">khiemdoan/vietnam-lottery-xsmb-analysis</a> trên GitHub. Chỉ để tham khảo, hãy đối chiếu với kết quả chính thức của Công ty XSKT Thủ đô.</footer>
+</main>
+
+<nav class="tabbar" aria-label="Chọn trang">
+  <a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M10 7v10" stroke-dasharray="2 2"/></svg>Miền Bắc</a>
+  <a href="vietlott.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="4"/><circle cx="16" cy="9" r="4"/><circle cx="12" cy="16" r="4"/></svg>Vietlott</a>
+  <button id="install" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Cài app</button>
+</nav>
+
+<script src="app.js"></script>
+<script>
+{
+const SRC = 'https://raw.githubusercontent.com/khiemdoan/vietnam-lottery-xsmb-analysis/main/data/xsmb.csv';
+const PRIZES = [
+  { n: 'Đặc biệt', k: 1, c: 1, cls: 'db' },
+  { n: 'Giải nhất', k: 1, c: 1 },
+  { n: 'Giải nhì', k: 2, c: 2 },
+  { n: 'Giải ba', k: 6, c: 3 },
+  { n: 'Giải tư', k: 4, c: 4 },
+  { n: 'Giải năm', k: 6, c: 3 },
+  { n: 'Giải sáu', k: 3, c: 3 },
+  { n: 'Giải bảy', k: 4, c: 4, cls: 'g7' }
+];
+const WIDTH = [5,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,4,4,4,3,3,3,2,2,2,2];
+const DAYS = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const el = id => document.getElementById(id);
+let data = [], idx = -1, mode = 0, shown = 20;
+try { mode = +localStorage.getItem('xsmb-mode') || 0; } catch (e) {}
+
+const valid = x => x && /^\d{4}-\d{2}-\d{2}$/.test(x.d) && Array.isArray(x.r) && x.r.length === 27 &&
+  x.r.every((s, i) => typeof s === 'string' && s.length === WIDTH[i] && /^\d+$/.test(s));
+const parts = d => d.split('-').map(Number);
+const dateObj = d => { const [y, m, dd] = parts(d); return new Date(y, m - 1, dd); };
+const fmt = d => { const [y, m, dd] = parts(d); return String(dd).padStart(2, '0') + '/' + String(m).padStart(2, '0') + '/' + y; };
+const wd = d => DAYS[dateObj(d).getDay()];
+const today = () => { const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };
+const lo = r => r.map(s => s.slice(-2));
+
+// Bảng CSV của nguồn bỏ mất số 0 ở đầu, nên bù lại theo độ dài của từng giải.
+function parseCSV(text) {
+  const lines = text.split(/\r?\n/), out = [];
+  if ((lines[0] || '').split(',').length !== 28) throw new Error('Sai định dạng');
+  for (let i = 1; i < lines.length; i++) {
+    const c = lines[i].split(',');
+    if (c.length !== 28 || !/^\d{4}-\d{2}-\d{2}$/.test(c[0].trim())) continue;
+    const r = [];
+    for (let j = 0; j < 27; j++) {
+      const v = c[j + 1].trim();
+      if (!/^\d+$/.test(v) || v.length > WIDTH[j]) break;
+      r.push(v.padStart(WIDTH[j], '0'));
+    }
+    if (r.length === 27) out.push({ d: c[0].trim(), r });
+  }
+  return out;
+}
+
+function merge(rows) {
+  const map = new Map(data.map(x => [x.d, x]));
+  for (const x of rows) if (valid(x)) map.set(x.d, { d: x.d, r: x.r.slice() });
+  const atEnd = idx < 0 || idx === data.length - 1, keep = data[idx]?.d;
+  data = [...map.values()].sort((a, b) => a.d < b.d ? -1 : 1);
+  idx = atEnd || !keep ? data.length - 1 : data.findIndex(x => x.d === keep);
+  if (idx < 0) idx = data.length - 1;
+  el('date').min = data[0]?.d || '';
+  el('date').max = data[data.length - 1]?.d || '';
+}
+
+function showNum(s, hit) {
+  const cut = mode && s.length > mode ? s.length - mode : 0;
+  const body = mode ? '<b>' + esc(s.slice(cut)) + '</b>' : esc(s.slice(0, -2)) + '<b>' + esc(s.slice(-2)) + '</b>';
+  return '<div class="n' + (hit ? ' hit' : '') + '">' + body + '</div>';
+}
+
+function renderBoard() {
+  const x = data[idx];
+  if (!x) { el('board').innerHTML = '<p class="empty">Chưa có dữ liệu.</p>'; return; }
+  const q = el('q').value.replace(/\D/g, '');
+  let i = 0, hits = [];
+  el('board').innerHTML = PRIZES.map(p => {
+    const cells = [];
+    for (let j = 0; j < p.k; j++, i++) {
+      const s = x.r[i], hit = q.length >= 2 && s.endsWith(q);
+      if (hit) hits.push(p.n);
+      cells.push(showNum(s, hit));
+    }
+    return '<div class="row ' + (p.cls || '') + '"><div class="lab">' + p.n + '</div><div class="nums" style="--k:' + p.c + '">' + cells.join('') + '</div></div>';
+  }).join('');
+  const m = el('hitmsg');
+  if (q.length < 2) m.textContent = '';
+  else if (!hits.length) m.textContent = 'Số ' + q + ' không trúng giải nào trong kỳ ' + fmt(x.d) + '.';
+  else m.innerHTML = 'Số <strong>' + esc(q) + '</strong> khớp ' + hits.length + ' giải: ' + esc([...new Set(hits)].join(', ')) + '.';
+}
+
+function renderLoto() {
+  const x = data[idx]; if (!x) return;
+  const all = lo(x.r), sp = all[0];
+  const fmtL = v => v === sp ? '<i>' + v + '</i>' : v;
+  const rows = pick => Array.from({ length: 10 }, (_, d) => {
+    const l = all.filter(v => v[pick] === String(d)).sort();
+    return '<div class="lr"><span>' + d + '</span><span>' + (l.map(fmtL).join(' ') || '–') + '</span></div>';
+  }).join('');
+  el('dau').innerHTML = rows(0);
+  el('duoi').innerHTML = rows(1);
+}
+
+function renderStats() {
+  const upto = data.slice(0, idx + 1);
+  if (!upto.length) return;
+  const last = Array(100).fill(-1);
+  upto.forEach((x, k) => lo(x.r).forEach(v => { last[+v] = k; }));
+  const gan = last.map((k, num) => ({ num, g: k < 0 ? upto.length : upto.length - 1 - k }))
+    .sort((a, b) => b.g - a.g || a.num - b.num).slice(0, 10);
+  const recent = upto.slice(-30), cnt = Array(100).fill(0);
+  recent.forEach(x => lo(x.r).forEach(v => cnt[+v]++));
+  const hot = cnt.map((c, num) => ({ num, c })).sort((a, b) => b.c - a.c || a.num - b.num).slice(0, 10);
+  const two = n => String(n).padStart(2, '0');
+  const bars = (list, val, max) => list.map(o => '<div class="bar"><b>' + two(o.num) + '</b><div><i style="width:' + (max ? Math.round(val(o) / max * 100) : 0) + '%"></i></div><span>' + val(o) + '</span></div>').join('');
+  el('gan').innerHTML = bars(gan, o => o.g, gan[0].g);
+  el('hot').innerHTML = bars(hot, o => o.c, hot[0].c);
+  el('stsub').textContent = 'Tính đến kỳ ' + fmt(upto[upto.length - 1].d) + ', trên ' + upto.length.toLocaleString('vi-VN') + ' kỳ (từ ' + fmt(upto[0].d) + ').';
+}
+
+function renderHist() {
+  const list = data.slice(-shown).reverse();
+  el('hist').innerHTML = list.map(x => {
+    const s = x.r[0];
+    return '<li><button data-d="' + esc(x.d) + '"' + (x.d === data[idx]?.d ? ' aria-current="true"' : '') + '><span>' + esc(wd(x.d)) + '<small>' + esc(fmt(x.d)) + '</small></span><span class="s">' + esc(s.slice(0, -2)) + '<b>' + esc(s.slice(-2)) + '</b></span><span class="t">' + esc(s.slice(-2)) + '</span></button></li>';
+  }).join('');
+  el('more').hidden = shown >= data.length;
+}
+
+function render() {
+  const x = data[idx];
+  if (x) {
+    el('day').textContent = wd(x.d) + ', ' + fmt(x.d);
+    el('date').value = x.d;
+  }
+  el('prev').disabled = idx <= 0;
+  el('next').disabled = idx >= data.length - 1;
+  renderBoard(); renderLoto(); renderStats(); renderHist();
+  const newest = data[data.length - 1];
+  if (newest) {
+    const now = new Date(), late = now.getHours() * 60 + now.getMinutes() >= 18 * 60 + 40;
+    const wait = newest.d < today() && late ? ' Kết quả hôm nay chưa có, app sẽ tự hiện khi nguồn cập nhật.' : '';
+    el('upd').textContent = 'Có ' + data.length.toLocaleString('vi-VN') + ' kỳ, mới nhất ' + fmt(newest.d) + '.' + wait;
+  }
+}
+
+function go(i) { if (i >= 0 && i < data.length) { idx = i; render(); } }
+function goDate(d) {
+  let i = data.findIndex(x => x.d === d);
+  if (i < 0) { i = data.findIndex(x => x.d > d); if (i < 0) i = data.length - 1; }
+  go(i);
+}
+
+el('prev').addEventListener('click', () => go(idx - 1));
+el('next').addEventListener('click', () => go(idx + 1));
+el('latest').addEventListener('click', () => go(data.length - 1));
+el('date').addEventListener('change', e => e.target.value && goDate(e.target.value));
+el('q').addEventListener('input', renderBoard);
+el('more').addEventListener('click', () => { shown += 30; renderHist(); });
+el('hist').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (b) { goDate(b.dataset.d); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } });
+document.querySelectorAll('.seg button').forEach(b => {
+  b.setAttribute('aria-pressed', String(+b.dataset.v === mode));
+  b.addEventListener('click', () => {
+    mode = +b.dataset.v;
+    document.querySelectorAll('.seg button').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+    try { localStorage.setItem('xsmb-mode', String(mode)); } catch (e) {}
+    renderBoard();
+  });
+});
+addEventListener('keydown', e => {
+  if (e.target.matches('input')) return;
+  if (e.key === 'ArrowLeft') go(idx - 1);
+  if (e.key === 'ArrowRight') go(idx + 1);
+});
+
+// Tải dữ liệu: hiện ngay bản kèm theo app, rồi lấy bản mới nhất từ nguồn.
+let lastOK = 0, busy = false;
+async function refresh() {
+  if (busy) return; busy = true;
+  try {
+    const { text, cached } = await loadSource(SRC);
+    const rows = parseCSV(text);
+    if (rows.length < 100) throw new Error('Thiếu dữ liệu');
+    merge(rows); render();
+    if (!cached) lastOK = Date.now();
+    el('net').textContent = cached ? 'Không kết nối được nguồn, đang xem dữ liệu đã lưu.' : 'Đã lấy dữ liệu mới từ nguồn lúc ' + hhmm(new Date()) + '.';
+  } catch (e) {
+    el('net').textContent = 'Chưa lấy được dữ liệu mới từ nguồn, đang xem dữ liệu đã lưu. App sẽ thử lại khi có mạng.';
+  } finally { busy = false; }
+}
+fetch('data/xsmb.json').then(r => r.json()).then(rows => { if (!data.length) { merge(rows); render(); } })
+  .catch(() => { if (!data.length) { el('day').textContent = 'Đang tải…'; } })
+  .finally(refresh);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastOK > 5 * 60e3) refresh(); });
+addEventListener('online', refresh);
+setInterval(() => { if (!document.hidden) refresh(); }, 15 * 60e3);
+}
+</script>
+</body>
+</html>

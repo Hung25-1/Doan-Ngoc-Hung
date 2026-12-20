@@ -1,0 +1,18 @@
+/* Phần dùng chung cho cả hai trang: thanh chuyển trang dưới đáy và thông báo nhỏ. */
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:6px;
+  padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:var(--tb-bg,#fff);border-top:1px solid var(--tb-line,#e6e6ea)}
+.tabbar a,.tabbar button{flex:1 1 0;max-width:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:54px;border:0;border-radius:12px;background:none;color:var(--tb-mut,#65676e);font:inherit;font-size:12.5px;font-weight:600;
+  text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabbar [aria-current=page]{color:var(--tb-accent,#c8102e);background:var(--tb-soft,#f4f4f6)}
+.tabbar [hidden]{display:none}
+.tabbar a:focus-visible,.tabbar button:focus-visible{outline:3px solid var(--tb-accent,#c8102e);outline-offset:-3px}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;max-width:520px;margin:0 auto;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;
+  background:#17181b;color:#fff;font-size:15px;line-height:1.45;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.toast p{margin:0}
+.toast button{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:#fff;color:#17181b;font:inherit;font-weight:600;cursor:pointer}
+.net{margin:0 0 6px}
+@media (prefers-color-scheme:dark){.tabbar{--tb-bg:#1b1c20;--tb-line:#2b2d33;--tb-mut:#a4a6ad}}

@@ -1,0 +1,57 @@
+APP XỔ SỐ: MIỀN BẮC VÀ VIETLOTT
+================================
+
+Thư mục này là một web app cài được trên điện thoại (PWA). Mỗi lần mở, app tự tải
+kết quả mới nhất từ nguồn dữ liệu công khai trên GitHub. Khi mất mạng, app vẫn mở được
+và hiện kết quả đã lưu lần trước.
+
+Để người khác dùng được, cần đưa cả thư mục này lên một trang lưu web có https.
+Chọn MỘT trong hai cách dưới.
+
+
+CÁCH A: NETLIFY DROP (nhanh nhất, khoảng 2 phút)
+------------------------------------------------
+1. Mở https://app.netlify.com/drop trên máy tính.
+2. Đăng ký hoặc đăng nhập (miễn phí). Nếu không đăng nhập, trang chỉ giữ được 1 giờ.
+3. Kéo cả thư mục XoSoApp thả vào ô trên trang.
+4. Netlify đưa ra một địa chỉ dạng https://ten-ngau-nhien.netlify.app.
+   Có thể đổi tên trong Site configuration > Change site name.
+5. Gửi địa chỉ đó cho mọi người.
+
+Khi sửa app: vào trang site trên Netlify > Deploys, rồi kéo thả lại thư mục.
+
+
+CÁCH B: GITHUB PAGES
+--------------------
+1. Đăng nhập github.com và tạo repository mới, ví dụ tên "xoso", chọn Public.
+2. Trong repository bấm "uploading an existing file", kéo TẤT CẢ các tệp và thư mục
+   BÊN TRONG XoSoApp vào (index.html phải nằm ngay ở ngoài cùng), rồi bấm Commit.
+3. Vào Settings > Pages. Mục Source chọn "Deploy from a branch",
+   Branch chọn "main" và "/ (root)", bấm Save.
+4. Chờ 1 đến 2 phút. Địa chỉ app sẽ là https://<tên-tài-khoản>.github.io/xoso/
+
+
+CÀI LÊN ĐIỆN THOẠI
+------------------
+- Android (Chrome): mở địa chỉ app, bấm nút "Cài app" ở thanh dưới đáy,
+  hoặc menu ⋮ > "Cài đặt ứng dụng" / "Thêm vào màn hình chính".
+- iPhone/iPad: mở địa chỉ app bằng Safari, bấm nút Chia sẻ > "Thêm vào MH chính".
+
+
+KHI SỬA CÁC TỆP CỦA APP
+-----------------------
+Mở sw.js và tăng số phiên bản ở dòng  const VERSION = 'xoso-v1';
+(ví dụ thành 'xoso-v2'), để các điện thoại đã cài tải bản mới.
+
+
+LƯU Ý
+-----
+- Dữ liệu lấy từ hai bộ dữ liệu công khai trên GitHub:
+    khiemdoan/vietnam-lottery-xsmb-analysis  (xổ số miền Bắc)
+    vietvudanh/vietlott-data                 (Vietlott)
+  Kết quả thường có trên nguồn sau giờ quay một lúc. Nếu nguồn ngừng cập nhật thì app
+  cũng không có kết quả mới.
+- Đây không phải trang chính thức. Hãy đối chiếu kết quả với nơi phát hành trước khi
+  đi nhận thưởng.
+- Bộ số gợi ý chỉ để tham khảo, không làm tăng khả năng trúng.
+- Thư mục data/ chứa dữ liệu dự phòng, dùng cho lần mở đầu tiên khi chưa có mạng.

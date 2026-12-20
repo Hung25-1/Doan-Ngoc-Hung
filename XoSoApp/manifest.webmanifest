@@ -1,0 +1,21 @@
+{
+  "name": "Xổ số: Miền Bắc và Vietlott",
+  "short_name": "Xổ số",
+  "description": "Kết quả xổ số miền Bắc và Vietlott, thống kê và bộ số mỗi ngày. Tự cập nhật từ nguồn dữ liệu công khai.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf3ee",
+  "theme_color": "#b80d29",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Xổ số miền Bắc", "url": "./" },
+    { "name": "Vietlott", "url": "vietlott.html" }
+  ]
+}
